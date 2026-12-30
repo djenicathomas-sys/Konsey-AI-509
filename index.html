@@ -1,1 +1,56 @@
 
+
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081225">
+<title>KONSÈY IA 509</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#101e32;text-align:center;border-bottom:1px solid #263c59}
+h1{color:#55c7ff;margin:0;font-size:25px}
+header p{color:#aabbd0}
+main{max-width:700px;margin:auto;padding:18px}
+.panel{background:#101e32;padding:18px;border-radius:16px;margin-bottom:15px}
+select,textarea,button{width:100%;padding:14px;border-radius:10px;border:1px solid #34506d;background:#172a43;color:white;font-size:16px}
+textarea{height:110px;resize:vertical;margin-top:12px}
+button{background:#087fd1;border:0;font-weight:bold;margin-top:12px}
+#messages{min-height:180px;white-space:pre-wrap;line-height:1.5}
+.note{color:#aabbd0;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<h1>🤖 KONSÈY IA 509</h1>
+<p>Plizyè entèlijans atifisyèl, yon sèl konsèy.</p>
+</header>
+<main>
+<div class="panel">
+<h3>Chwazi entèlijans ou</h3>
+<select id="model">
+<option value="openai/gpt-oss-20b:free">GPT OSS (gratis)</option>
+<option value="deepseek/deepseek-r1:free">DeepSeek R1</option>
+</select>
+</div>
+<div class="panel">
+<h3>Konvèsasyon an</h3>
+<div id="messages">Bonjou! Mwen se KONSÈY IA 509. Kisa mwen ka ede w fè jodi a?</div>
+<textarea id="question" placeholder="Ekri kesyon ou la..."></textarea>
+<button onclick="sendMessage()">Voye kesyon an ➤</button>
+</div>
+<p class="note">KONSÈY IA 509 — Pwojè Ayisyen 🇭🇹</p>
+</main>
+<script>
+async function sendMessage(){
+const q=document.getElementById("question").value.trim();
+const box=document.getElementById("messages");
+if(!q){alert("Ekri yon kesyon anvan.");return;}
+box.textContent+="\n\nOu: "+q+"\n\nKONSÈY IA 509: Sistèm koneksyon IA a poko aktive. N ap konekte li nan pwochen etap la.";
+document.getElementById("question").value="";
+}
+</script>
+</body>
+</html>
